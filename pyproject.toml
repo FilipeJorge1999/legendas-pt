@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "legendas-pt"
+version = "0.1.0"
+description = "Legendas automáticas em português de Portugal (pt-PT), com Whisper."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Filipe Jorge" }]
+keywords = ["legendas", "subtitles", "whisper", "pt-PT", "portugues", "srt", "vtt"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Portuguese",
+    "Topic :: Multimedia :: Video",
+    "Environment :: Console",
+]
+dependencies = []
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+legendas-pt = "legendas_pt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/FilipeJorge1999/legendas-pt"
+Issues = "https://github.com/FilipeJorge1999/legendas-pt/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/legendas_pt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
